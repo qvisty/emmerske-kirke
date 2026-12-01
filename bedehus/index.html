@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EFE6D3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1a15" media="(prefers-color-scheme: dark)">
+<title>Bedehuset i Emmerske, lyt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Mobile first: alt herunder er telefonen, @media (min-width) udvider til større skærme */
+:root{color-scheme:light dark;--bg:light-dark(#EFE6D3,#1d1a15);--ink:light-dark(#2E2A24,#EDE4D0);--muted:light-dark(#5E5648,#B9AE97);--acc:light-dark(#1E6B4E,#6FC3A0);--on-acc:light-dark(#FFFFFF,#14110d);--line:light-dark(#CBBD9F,#4a4235);--card:light-dark(#E6DBC4,#26221b)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{padding:calc(16px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:var(--acc);border-bottom:3px double var(--acc);padding-bottom:8px}
+.top a{color:inherit;text-decoration:none}
+h1{font:700 clamp(38px,11vw,60px)/1.02 "Cormorant Garamond",Georgia,serif;margin:18px 0 4px;text-wrap:balance}
+.sub{font:italic 500 22px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--acc);margin:0;text-wrap:balance}
+.player{margin:24px 0 8px;display:grid;justify-items:center;gap:12px}
+.play{width:min(62vw,220px);aspect-ratio:1;border-radius:50%;border:0;background:var(--acc);color:var(--on-acc);cursor:pointer;display:grid;place-items:center;position:relative;touch-action:manipulation}
+.play:active{transform:scale(.97)}
+.play:focus-visible{outline:3px solid var(--ink);outline-offset:8px}
+.ring{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);transform:rotate(-90deg)}
+.play .ico{width:34%;height:34%}
+.lbl{font-size:19px;font-weight:700;min-height:1.6em;text-align:center}
+.bar{width:100%;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--acc);height:44px;margin:0}
+.ctl{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctl button{min-height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer;touch-action:manipulation}
+.ctl button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:4px 0 0}
+details{margin-top:26px;border-top:1px solid var(--line)}
+summary{list-style:none;font:700 26px "Cormorant Garamond",Georgia,serif;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{margin:0 0 14px;font-size:18px;line-height:1.65}
+footer{margin-top:28px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--acc);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.mini{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));background:var(--card);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.mini.show{transform:none}
+.mini button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;cursor:pointer}
+.mini .t{flex:1;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .track{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.mini .fill{height:100%;width:0;background:var(--acc)}
+@media (min-width:700px){main{max-width:640px;margin:0 auto;padding-top:48px}.top{font-size:14px}.sub{font-size:26px}.ctl{max-width:420px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../">Historiske nedslag i Emmerske</a><span>Nr. 01</span></div>
+<h1>Bedehuset i Emmerske</h1>
+<p class="sub">Hvorfor kom der en kirke i Emmerske?</p>
+<div class="player" id="player">
+<button class="play" id="play" type="button" aria-label="Afspil oplæsningen">
+<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="var(--line)" stroke-width="2.5"></circle><circle id="prog" cx="50" cy="50" r="47" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="295.3" stroke-dashoffset="295.3"></circle></svg>
+<svg class="ico" id="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"></path></svg>
+</button>
+<div class="lbl" id="lbl" aria-live="polite">Tryk for at lytte</div>
+<div class="bar"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Spol i oplæsningen"><span id="dur">--:--</span></div>
+<div class="ctl"><button id="back" type="button">15 sek. tilbage</button><button id="spd" type="button" aria-pressed="false">Tempo 1x</button></div>
+<p class="note">Demooptagelse af første del af teksten</p>
+</div>
+<audio id="a" src="bedehus.mp3" preload="metadata"></audio>
+<details>
+<summary>Læs med</summary>
+<p>Velkommen til Emmerske Bedehus. Du skal nu høre, hvorfor der kom en kirke i Emmerske.</p><p>Allerede i femtenhundredetallet fortælles der om et kapel i Emmerske. Men sognefolkene var for fattige til at holde kapellet ved lige. Derfor besluttede kong Christian den Tredje, at kapellet skulle rives ned.</p><p>I stedet skulle folk fra Emmerske gå i Kristkirken i Tønder. Her fik de pladser på bænkene i kirkens vestende. Og på kirkegården fik de deres eget stykke ”Emmerske jord”.</p><p>Men der var et problem. Bønderne forstod ikke tysk. Derfor holdt man en tidlig gudstjeneste på dansk, klokken halv seks om morgenen. Så holdt folk op med at komme. De skulle jo også passe deres landbrug.</p><p>I syttenhundredetallet bad folk i Emmerske om at få deres egen kirke og deres egne gudstjenester. Provst Samuel Reimarus sagde blankt nej. Han kaldte nedladende folk fra Emmerske for ”Fussknechte”, det vil sige fodfolk, og ugudelige.</p><p>Først i 1729 fik de delvis deres ønske opfyldt. Det skete takket være provst Johan Hermann Schrader. Det tyske borgerskab i Tønder samlede penge ind, og så kunne Bedehuset i Emmerske bygges.</p><p>Her begyndte den berømte præst og salmedigter Hans Adolf Brorson sit arbejde. Hver søndag morgen prædikede han på dansk. Om eftermiddagen underviste han i katekismus, også på dansk. Præsten skulle hentes og bringes til gudstjenesterne. Den ordning varede helt frem til 1980.</p><p>Efter Genforeningen i 1920 blev Emmerske sit eget kirkedistrikt med sit eget menighedsråd. Siden har rådets seks medlemmer stået for den daglige drift af Bedehuset. Sognet bestod af Dyrhus sydvest for Tønder, Tved nordvest for Tønder, Emmerske og gaderne Frigrunden og Slotsgrunden.</p><p>Nu lidt om klokker og orgel. I 1899 gav provst Carsten Eich Carstens to små klokker til Bedehuset. Under Første Verdenskrig skulle kirkerne aflevere deres klokker. De blev smeltet om og brugt i krigsindustrien.</p><p>Efter Genforeningen fik de fleste kirker i landet nye klokker. Men Kirkeministeriet glemte først Emmerske. Bedehuset fik først en ny klokke på Kristi Himmelfartsdag i 1957. Den var en gave fra Den Sønderjyske Fond af 1920.</p><p>Først i år 2001 fik Bedehuset sit første orgel. Kirkesalen er blevet restaureret flere gange.</p><p>Den sidste gudstjeneste i Emmerske blev holdt den anden december 2012. I dag er bygningen en del af Emmerske Efterskole.</p>
+</details>
+<footer><span>Emmerske Efterskole</span><a href="../">Alle plakater</a></footer>
+</main>
+<div class="mini" id="mini" aria-hidden="true">
+<button id="mplay" type="button" aria-label="Afspil oplæsningen" tabindex="-1"><svg id="mico" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"></path></svg></button>
+<div class="t">Bedehuset i Emmerske<div class="track"><div class="fill" id="mfill"></div></div></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const a=$('a'),play=$('play'),lbl=$('lbl'),seek=$('seek'),cur=$('cur'),dur=$('dur'),prog=$('prog'),spd=$('spd'),mini=$('mini'),mplay=$('mplay'),mfill=$('mfill');
+const C=295.3,fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const P='<path fill="currentColor" d="M8 5.5v13l10.5-6.5z"></path>',Z='<path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>';
+let started=false,inView=true;
+function toggle(){if(a.paused){a.play().catch(()=>{lbl.textContent='Lyden kunne ikke starte, prøv igen'})}else a.pause()}
+function ui(){const on=!a.paused;$('ico').innerHTML=on?Z:P;$('mico').innerHTML=on?Z:P;const l=on?'Sæt oplæsningen på pause':'Afspil oplæsningen';play.setAttribute('aria-label',l);mplay.setAttribute('aria-label',l);lbl.textContent=on?'Lytter':(a.currentTime>0&&!a.ended?'Pause, tryk for at fortsætte':'Tryk for at lytte');showMini()}
+function showMini(){const s=started&&!inView;mini.classList.toggle('show',s);mini.setAttribute('aria-hidden',String(!s));mplay.tabIndex=s?0:-1}
+play.addEventListener('click',toggle);mplay.addEventListener('click',toggle);
+a.addEventListener('play',()=>{started=true;ui()});a.addEventListener('pause',ui);a.addEventListener('ended',()=>{ui();lbl.textContent='Tak fordi du lyttede'});
+a.addEventListener('loadedmetadata',()=>{dur.textContent=fmt(a.duration)});
+a.addEventListener('timeupdate',()=>{const f=a.duration?a.currentTime/a.duration:0;prog.setAttribute('stroke-dashoffset',String(C*(1-f)));seek.value=f*100;cur.textContent=fmt(a.currentTime);mfill.style.width=(f*100)+'%'});
+seek.addEventListener('input',()=>{if(a.duration)a.currentTime=seek.value/100*a.duration});
+$('back').addEventListener('click',()=>{a.currentTime=Math.max(0,a.currentTime-15)});
+const R=[1,1.25,0.85];let ri=0;spd.addEventListener('click',()=>{ri=(ri+1)%R.length;a.playbackRate=R[ri];spd.textContent='Tempo '+String(R[ri]).replace('.',',')+'x';spd.setAttribute('aria-pressed',String(R[ri]!==1))});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{inView=e[0].isIntersecting;showMini()});io.observe(play)}
+if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Bedehuset i Emmerske',artist:'Emmerske Efterskole',album:'Historiske nedslag i Emmerske kirke og bedehus'});
+navigator.mediaSession.setActionHandler('play',()=>a.play());navigator.mediaSession.setActionHandler('pause',()=>a.pause());
+try{navigator.mediaSession.setActionHandler('seekbackward',()=>{a.currentTime=Math.max(0,a.currentTime-15)})}catch(e){}}
+}
+</script>
+</body>
+</html>
